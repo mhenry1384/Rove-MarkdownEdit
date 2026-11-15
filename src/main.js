@@ -90,10 +90,15 @@ const editorTheme = EditorView.theme({
   ".cm-currentLine": { backgroundColor: "var(--active-line)" },
   ".cm-gutters": { display: "none" },
   ".cm-clickable-link": { cursor: "pointer" },
-  ".cm-bullet": { color: "var(--fg)", display: "inline-block", width: "0.7em", textAlign: "center" },
+  // textIndent: the hanging indent's negative text-indent on the line would
+  // otherwise be inherited here and shift the dot by an amount that depends on
+  // the item's depth and on whether it has any text yet.
+  ".cm-bullet": { color: "var(--fg)", display: "inline-block", width: "0.7em", textAlign: "center", textIndent: "0" },
   ".cm-bullet::before": {
     content: '""',
     display: "inline-block",
+    position: "relative",
+    left: "-0.5em",
     boxSizing: "border-box",
     width: "0.38em",
     height: "0.38em",
