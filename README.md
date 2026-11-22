@@ -24,15 +24,15 @@ A Markdown editor built with Tauri 2, Vite and CodeMirror 6.
 ## Development
 
 ```sh
-npm install
-npm run tauri dev      # run with hot reload
-npm run tauri build    # release build + NSIS installer
+pnpm install
+pnpm tauri dev      # run with hot reload
+pnpm tauri build    # release build + NSIS installer
 ```
 
 To use the release build without an installer:
 
 ```sh
-npm run tauri build -- --no-bundle
+pnpm tauri build --no-bundle
 powershell -ExecutionPolicy Bypass -File scripts/register.ps1
 ```
 

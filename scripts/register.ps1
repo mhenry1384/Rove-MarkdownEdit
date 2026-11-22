@@ -1,6 +1,6 @@
 # Adds a Start menu shortcut to the release build and associates .md/.markdown
 # files with it, for the current user only (no admin, no installer).
-# Run after `npm run tauri build -- --no-bundle`.
+# Run after `pnpm tauri build --no-bundle`.
 
 $ErrorActionPreference = 'Stop'
 
