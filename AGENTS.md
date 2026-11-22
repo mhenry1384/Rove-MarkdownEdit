@@ -22,3 +22,9 @@
 - Build with `pnpm tauri build --bundles app`. This builds only the `.app` (no DMG); the `.md` association needs the bundle's Info.plist.
 - The app is written to `src-tauri/target/release/bundle/macos/Rove MarkdownEdit.app`. The `Rove MarkdownEdit.app` symlink in the repo root and the `.md`/`.markdown` association point there, so a rebuild is all that's needed.
 - Quit the running app before rebuilding (e.g. `osascript -e 'quit app "Rove MarkdownEdit"'`) so it saves the open file, and start it again afterwards.
+
+## Debug Builds
+
+- Don't build debug versions (`pnpm tauri dev`, `cargo build`, `cargo run`, or anything else that
+  writes to `src-tauri/target/debug/`) unless the user explicitly asks for one, or you need a debug
+  build to track down an issue. Use release builds otherwise.
