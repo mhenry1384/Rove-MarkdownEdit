@@ -3,6 +3,8 @@
 import TurndownService from "turndown";
 import { syntaxTree } from "@codemirror/language";
 
+import { latexSymbolsToText } from "./latex-symbols.js";
+
 // Markup that plain text can't express. Without any of it (code copied from
 // VS Code is only styled <div>s and <span>s), the plain text is the better paste.
 const MEANINGFUL_MARKUP = /<(?:a\s[^>]*href\s*=|(?:strong|b|em|i|h[1-6]|ul|ol|table|img|blockquote|pre|code|del|s|strike)[\s>/])/i;
@@ -34,8 +36,9 @@ const turndown = new TurndownService({
 });
 
 // Underscores inside a word don't need escaping, and snake\_case is hard to read.
+// Symbols written as LaTeX math become the character before their \ is escaped.
 const escapeText = turndown.escape;
-turndown.escape = (text) => escapeText.call(turndown, text).replace(/(\w)\\_(?=\w)/g, "$1_");
+turndown.escape = (text) => escapeText.call(turndown, latexSymbolsToText(text)).replace(/(\w)\\_(?=\w)/g, "$1_");
 
 turndown.remove(["style", "script", "noscript", "title", "meta", "link", "svg", "template"]);
 
@@ -126,7 +129,7 @@ export function htmlToMarkdown(html) {
   return turndown.turndown(html).replace(/\u00a0/g, " ").trim();
 }
 
-function cursorIsIn(state, names) {
+export function cursorIsIn(state, names) {
   for (let node = syntaxTree(state).resolveInner(state.selection.main.from); node; node = node.parent) {
     if (names.includes(node.name)) return true;
   }
