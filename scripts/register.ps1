@@ -32,6 +32,23 @@ foreach ($ext in '.md', '.markdown') {
     New-ItemProperty "$classes\$ext\OpenWithProgids" $progId -PropertyType String -Value '' -Force | Out-Null
 }
 
+# Application entry, so Windows knows the exe and which types it opens
+$app = "$classes\Applications\rove-markdownedit.exe"
+New-Item "$app\shell\open\command" -Force | Out-Null
+New-Item "$app\SupportedTypes" -Force | Out-Null
+Set-ItemProperty $app 'FriendlyAppName' 'Rove MarkdownEdit'
+Set-ItemProperty "$app\shell\open\command" '(default)' "`"$exe`" `"%1`""
+foreach ($ext in '.md', '.markdown') { Set-ItemProperty "$app\SupportedTypes" $ext '' }
+
+# Capabilities, so it shows up in Settings > Apps > Default apps. Without this,
+# Windows 11 can ignore the default and keep asking which app to use.
+$caps = 'HKCU:\Software\RoveMarkdownEdit\Capabilities'
+New-Item "$caps\FileAssociations" -Force | Out-Null
+Set-ItemProperty $caps 'ApplicationName' 'Rove MarkdownEdit'
+Set-ItemProperty $caps 'ApplicationDescription' 'A Markdown editor'
+foreach ($ext in '.md', '.markdown') { Set-ItemProperty "$caps\FileAssociations" $ext $progId }
+Set-ItemProperty 'HKCU:\Software\RegisteredApplications' 'Rove MarkdownEdit' 'Software\RoveMarkdownEdit\Capabilities'
+
 # Tell Explorer the associations changed
 Add-Type -Namespace Win32 -Name Shell -MemberDefinition '[DllImport("shell32.dll")] public static extern void SHChangeNotify(int e, int f, IntPtr a, IntPtr b);'
 [Win32.Shell]::SHChangeNotify(0x08000000, 0, [IntPtr]::Zero, [IntPtr]::Zero)
