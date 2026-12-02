@@ -1410,13 +1410,13 @@ try {
 // ---------- About ----------
 
 getVersion()
-  .then((v) => (document.getElementById("app-version").textContent = `v${v}`))
+  .then((v) => (document.getElementById("app-version").textContent = `v${v.split(".")[0]}`))
   .catch(() => {});
 
 async function showAbout() {
   const version = await getVersion();
   await message(
-    `${APP_NAME} ${version}\n\n` +
+    `${APP_NAME} v${version.split(".")[0]}\n\n` +
       "A Markdown editor that shows formatting as you type, with a heading outline, " +
       "recent files and table editing.\n\n" +
       "https://github.com/mhenry1384\n\n" +

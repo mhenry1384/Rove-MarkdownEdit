@@ -4,9 +4,6 @@ Read and follow the shared rules in [../../dotfiles/AGENTS.md](../../dotfiles/AG
 
 ## Version number
 
-- Version scheme: bump the patch version (`0.1.1` -> `0.1.2`), not the single-integer scheme.
-  Update `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml` (the build
-  updates `Cargo.lock`).
 - On Mac, never change the version for a release build.
 
 ## Rebuilding the release exe (Windows)
