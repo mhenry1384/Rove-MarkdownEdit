@@ -2,10 +2,12 @@
 // Ctrl+B / Ctrl+I / Ctrl+U toggle bold, italic and underline (<u>) on the
 // selection (or the word at the cursor). Ctrl+1 … Ctrl+5 turn the current line(s) into a heading of that
 // level; pressing it again on a heading of the same level removes the heading.
+// Ctrl+L deletes the current line(s).
 
 import { EditorSelection, Prec } from "@codemirror/state";
 import { keymap } from "@codemirror/view";
 import { syntaxTree, ensureSyntaxTree } from "@codemirror/language";
+import { deleteLine } from "@codemirror/commands";
 
 /** The innermost `name` node (Emphasis / StrongEmphasis) around from..to. */
 function enclosingNode(state, from, to, name) {
@@ -174,12 +176,13 @@ export const formatCommands = {
 for (let level = 1; level <= 5; level++) formatCommands[`heading-${level}`] = setHeading(level);
 
 // High precedence: the default keymap binds Mod-i to "select parent syntax"
-// and Mod-u to "undo selection".
+// Mod-u to "undo selection" and Mod-l to "select line".
 export const formatting = Prec.high(
   keymap.of([
     { key: "Mod-b", run: formatCommands.bold },
     { key: "Mod-i", run: formatCommands.italic },
     { key: "Mod-u", run: formatCommands.underline },
+    { key: "Mod-l", run: deleteLine },
     ...[1, 2, 3, 4, 5].map((level) => ({ key: `Mod-${level}`, run: formatCommands[`heading-${level}`] })),
   ]),
 );

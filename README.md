@@ -20,6 +20,7 @@ A Markdown editor built with Tauri 2, Vite and CodeMirror 6.
 | Ctrl+I          | Italicize / unitalicize the selection or word           |
 | Ctrl+U          | Underline / ununderline the selection or word (`<u>`)   |
 | Ctrl+1 … Ctrl+5 | Make the line a heading of that level (again to remove) |
+| Ctrl+L          | Delete the current line                                 |
 
 ## Development
 
