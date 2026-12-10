@@ -245,7 +245,33 @@ function changeListLevel(view, outdent) {
 export const indentListItem = (view) => changeListLevel(view, false);
 export const outdentListItem = (view) => changeListLevel(view, true);
 
+// ---------- Space after a bullet ----------
+// A lone *, - or + on its own line is drawn as a bullet, but typing text
+// straight after it ("*word") would turn it back into a plain character. So the
+// missing space is added. Typing the same character again (** for bold, ---
+// for a rule) or "->" (an arrow) is left alone.
+
+const bulletSpace = EditorView.inputHandler.of((view, from, to, text) => {
+  if (from !== to || text.length !== 1 || /\s/.test(text) || view.state.selection.ranges.length > 1) return false;
+  const { state } = view;
+  const line = state.doc.lineAt(from);
+  if (from !== line.to) return false;
+  const marker = /^[ \t]*([-+*])$/.exec(line.text)?.[1];
+  if (!marker || text === marker || (marker === "-" && text === ">")) return false;
+  const tree = ensureSyntaxTree(state, from, PARSE_TIMEOUT_MS) ?? syntaxTree(state);
+  const mark = tree.resolveInner(from, -1);
+  if (mark.name !== "ListMark" || mark.parent?.parent?.name !== "BulletList") return false;
+  view.dispatch({
+    changes: { from, insert: " " + text },
+    selection: { anchor: from + 2 },
+    scrollIntoView: true,
+    userEvent: "input.type",
+  });
+  return true;
+});
+
 export const listEditing = [
+  bulletSpace,
   // Highest precedence: this has to run before the Markdown keymap's Enter.
   Prec.highest(
     keymap.of([
