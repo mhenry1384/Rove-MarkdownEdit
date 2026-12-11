@@ -53,6 +53,9 @@ importers:
       dictionary-en:
         specifier: ^4.0.0
         version: 4.0.0
+      marked:
+        specifier: ^18.4.1
+        version: 18.4.1
       nspell:
         specifier: ^2.1.5
         version: 2.1.5
@@ -550,6 +553,11 @@ packages:
 
   lodash@4.17.21:
     resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
+
+  marked@18.4.1:
+    resolution: {integrity: sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA==}
+    engines: {node: '>= 20'}
+    hasBin: true
 
   meaw@5.0.0:
     resolution: {integrity: sha512-yaK9Pnj6JrLcQGEqDUS0WGUEiaFg9Q215isi8mzcDVOjeGr5oS863hu+/ZS49g+azKPo5Wbpk3tgkP2+YOyZZw==}
@@ -1227,6 +1235,8 @@ snapshots:
       lightningcss-win32-x64-msvc: 1.33.0
 
   lodash@4.17.21: {}
+
+  marked@18.4.1: {}
 
   meaw@5.0.0: {}
 

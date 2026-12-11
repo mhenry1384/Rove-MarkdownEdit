@@ -134,6 +134,13 @@ fn take_initial_file(state: State<InitialFile>) -> Option<String> {
     state.0.lock().unwrap().take()
 }
 
+/// Opens the print dialog for the webview (window.print() does nothing in
+/// the macOS webview).
+#[tauri::command]
+fn print_page(window: tauri::WebviewWindow) -> Result<(), String> {
+    window.print().map_err(|e| e.to_string())
+}
+
 // ---------- Menu ----------
 // Custom items are sent to the frontend as a "menu" event carrying the item id.
 
@@ -187,6 +194,8 @@ fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
             &shortcut_item(app, "new", "&New", "CmdOrCtrl+N")?,
             &shortcut_item(app, "open", "&Open…", "CmdOrCtrl+O")?,
             &shortcut_item(app, "save", "&Save", "CmdOrCtrl+S")?,
+            &sep()?,
+            &shortcut_item(app, "print", "&Print…", "CmdOrCtrl+P")?,
             &sep()?,
             // Closing the window (rather than quitting) lets the frontend save first.
             &PredefinedMenuItem::close_window(app, Some(if cfg!(target_os = "macos") { "Close Window" } else { "E&xit" }))?,
@@ -309,6 +318,7 @@ pub fn run() {
             write_file,
             take_initial_file,
             open_menu,
+            print_page,
         ])
         .build(tauri::generate_context!())
         .expect("error while running Rove MarkdownEdit")

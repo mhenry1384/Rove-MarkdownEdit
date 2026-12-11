@@ -30,6 +30,7 @@ import { fileStemFromHeading, headingFromFileName } from "./file-title.js";
 import { richPaste, pasteAsPlainText } from "./paste.js";
 import { findPanel, openReplacePanel } from "./find-panel.js";
 import { currentLineHighlight } from "./current-line.js";
+import { printDocument } from "./print.js";
 
 const APP_NAME = "Rove MarkdownEdit";
 const AUTOSAVE_DELAY_MS = 1500;
@@ -1158,6 +1159,11 @@ function updateChrome() {
   statusStateEl.textContent = dirty ? "Edited" : currentPath ? "Saved" : "";
 }
 
+function printCurrent() {
+  const name = currentPath ? splitPath(currentPath).name.replace(/\.[^.]+$/, "") : "Untitled";
+  printDocument(view.state.doc.toString(), name).catch(showError);
+}
+
 function showError(err) {
   console.error(err);
   statusStateEl.textContent = String(err?.message ?? err);
@@ -1289,6 +1295,7 @@ document.addEventListener("keydown", (e) => {
   if (key === "s") enqueue(() => saveCurrent({ explicit: true }));
   else if (key === "o") enqueue(openWithDialog);
   else if (key === "n") enqueue(newFile);
+  else if (key === "p") printCurrent();
   // Find / replace from outside the editor (the editor's keymap handles them inside).
   // Ctrl+R is always swallowed so the webview never reloads.
   else if (key === "f" || key === "r") {
@@ -1437,6 +1444,7 @@ async function init() {
     if (event.payload === "new") enqueue(newFile);
     else if (event.payload === "open") enqueue(openWithDialog);
     else if (event.payload === "save") enqueue(() => saveCurrent({ explicit: true }));
+    else if (event.payload === "print") printCurrent();
     else if (event.payload === "paste-plain") pasteAsPlainText(view).then(() => view.focus()).catch(showError);
     else if (event.payload === "insert-table") insertTable(view);
     else if (event.payload === "about") showAbout().catch(showError);
