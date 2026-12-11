@@ -1,6 +1,6 @@
 [package]
 name = "rove-markdownedit"
-version = "5.0.0"
+version = "6.0.0"
 description = "Rove MarkdownEdit - a Markdown editor"
 edition = "2021"
 
